@@ -1630,6 +1630,41 @@ code, pre, .hugo-mono { font-family: "Roboto Mono", ui-monospace, "SF Mono", Con
 /* Toggle slot — the Toggle ships its own size */
 .sw__toggle{flex:0 0 auto;align-self:center;}
 
+/* HuGo DS · Input (Classic) */
+.in{display:flex;flex-direction:column;gap:8px;width:100%;min-width:0;}
+.in__label{color:var(--text-neutral-default);margin:0;display:block;font-family:'Roboto';font-weight:600;font-size:16px;line-height:1.4;letter-spacing:0.2px;}
+.in--error .in__label{color:var(--text-feedback-error);}
+.in--success .in__label{color:var(--text-feedback-success);}
+.in--disabled .in__label{color:var(--text-neutral-lighter);}
+.in__box{display:flex;align-items:center;gap:8px;background:var(--background-layout-terciary-2);border:1px solid var(--border-neutral-default);border-radius:8px;transition:border-color 150ms ease-out, background 150ms ease-out, border-width 150ms ease-out;box-sizing:border-box;position:relative;}
+.in--medium .in__box{padding:11px 16px;min-height:46px;}
+.in--large .in__box{padding:11px 16px;min-height:46px;}
+.in--small .in__box{padding:9px 16px;min-height:40px;}
+.in__field{flex:1 1 0;min-width:0;background:transparent;border:0;outline:0;padding:0;margin:0;color:var(--text-neutral-default);font-family:'Roboto',sans-serif;font-weight:400;font-size:16px;line-height:1.4;letter-spacing:0.2px;}
+.in--small .in__field{font-size:14px;}
+.in__field::placeholder{color:var(--text-neutral-lighter);opacity:1;}
+.in__field:disabled{cursor:not-allowed;color:var(--text-neutral-lighter);}
+.in__icon{flex-shrink:0;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;color:var(--text-neutral-lighter);background:transparent;border:0;padding:0;cursor:pointer;}
+.in__icon svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.in--error .in__icon{color:var(--text-feedback-error);cursor:default;}
+.in--success .in__icon{color:var(--text-feedback-success);cursor:default;}
+.in--focused .in__box,
+.in__box:focus-within{border-color:var(--action-background-brand-default);border-width:2px;}
+.in--medium.in--focused .in__box,.in--medium .in__box:focus-within,
+.in--large.in--focused .in__box,.in--large .in__box:focus-within{padding:10px 15px;}
+.in--small.in--focused .in__box,.in--small .in__box:focus-within{padding:8px 15px;}
+.in--error .in__box{border-color:var(--border-states-border-error);}
+.in--success .in__box{border-color:var(--border-states-border-success);}
+.in--disabled .in__box{background:var(--background-layout-secondary);border-color:var(--border-neutral-default);}
+.in--disabled{cursor:not-allowed;}
+.in__meta{display:flex;align-items:flex-start;gap:8px;}
+.in__helper{flex:1 1 0;min-width:0;display:inline-flex;align-items:center;gap:4px;color:var(--text-neutral-lighter);font-family:'Roboto',sans-serif;font-weight:400;font-size:14px;line-height:1.4;letter-spacing:0.2px;margin:0;}
+.in__helper svg{flex-shrink:0;width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;}
+.in--error .in__helper{color:var(--text-feedback-error);}
+.in--success .in__helper{color:var(--text-feedback-success);}
+.in__counter{flex-shrink:0;color:var(--text-neutral-lighter);font-family:'Roboto',sans-serif;font-weight:400;font-size:14px;line-height:1.4;letter-spacing:0.2px;}
+.in--error .in__counter{color:var(--text-feedback-error);}
+
 /*!
  * Tabler Icons 3.31.0 by tabler - https://tabler.io
  * License - https://github.com/tabler/tabler-icons/blob/master/LICENSE
@@ -1656,8 +1691,11 @@ code, pre, .hugo-mono { font-family: "Roboto Mono", ui-monospace, "SF Mono", Con
   @keyframes dcScrimIn { from { opacity: 0; } to { opacity: 1; } }
   @keyframes dcScrimOut { from { opacity: 1; } to { opacity: 0; } }
   .tipwrap { position: relative; }
-  .tipwrap .tip { display: none; position: absolute; bottom: calc(100% + 10px); left: 50%; transform: translateX(-50%); width: 222px; padding: 12px; border-radius: 8px; background: #303036; color: #FFFFFF; font-size: 14px; font-weight: 600; line-height: 1.4; z-index: 60; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
-  .tipwrap .tip > div { margin-top: 6px; }
+  .tipwrap .tip { display: none; position: absolute; bottom: calc(100% + 10px); left: 50%; transform: translateX(-50%); width: 222px; padding: 8px; border-radius: 8px; background: #303036; color: #FFFFFF; font-size: 14px; font-weight: 600; line-height: 1.4; z-index: 60; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+  .tipwrap .tip > div { margin-top: 8px; }
+  .tipwrap .tip > svg { display: block; }
+  .tipwrap .tip.tip-start { left: -8px; transform: none; }
+  .tipwrap .tip.tip-start::after { left: 20px; }
   .tipwrap .tip::after { content: ""; position: absolute; top: 100%; left: 50%; margin-left: -7px; border: 7px solid transparent; border-top-color: #303036; }
   .tipwrap:hover .tip { display: block; }
   @keyframes dcDialogIn { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
@@ -2133,7 +2171,7 @@ code, pre, .hugo-mono { font-family: "Roboto Mono", ui-monospace, "SF Mono", Con
                         <div class="tipwrap" style="flex: none;">
                           <div style="width: 24px; height: 24px; box-sizing: border-box; border-radius: 6px; border: 1px solid #9DB8F3; background: #F1F4FD; color: #29317F; display: grid; place-items: center; font-size: 12px; font-weight: 600; cursor: default;">O</div>
                           <div class="tip">
-                            <svg width="44" height="24" viewBox="0 0 44 24"><circle cx="12" cy="12" r="11" fill="#C5D4F8"/><circle cx="28" cy="12" r="11" fill="#C5D4F8" fill-opacity="0.85"/></svg>
+                            <svg width="48" height="32" viewBox="0 0 48 32"><circle cx="35" cy="16" r="11" fill="#C5D4F8" stroke="#9DB8F3"/><circle cx="13" cy="16" r="11" fill="#9DB8F3" stroke="#6F93EB"/></svg>
                             <div>Cumple con al menos una de las condiciones</div>
                           </div>
                         </div>
@@ -2147,13 +2185,13 @@ code, pre, .hugo-mono { font-family: "Roboto Mono", ui-monospace, "SF Mono", Con
                           <sc-if value="{{ c.showAnd }}" hint-placeholder-val="{{ false }}">
                             <div class="tipwrap" style="align-self: flex-start;">
                               <div style="width: 24px; height: 24px; box-sizing: border-box; border-radius: 6px; border: 1px solid #9DB8F3; background: #F1F4FD; color: #29317F; display: grid; place-items: center; font-size: 12px; font-weight: 600; cursor: default;">Y</div>
-                              <div class="tip">
-                                <svg width="44" height="24" viewBox="0 0 44 24"><defs><clipPath id="yclip"><circle cx="12" cy="12" r="11"/></clipPath></defs><circle cx="12" cy="12" r="10.5" fill="none" stroke="#C5D4F8"/><circle cx="28" cy="12" r="10.5" fill="none" stroke="#C5D4F8"/><circle cx="28" cy="12" r="11" fill="#C5D4F8" clip-path="url(#yclip)"/></svg>
+                              <div class="tip tip-start">
+                                <svg width="48" height="32" viewBox="0 0 48 32"><defs><pattern id="yh1" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#9DB8F3"/><rect width="1.4" height="3" fill="#6F93EB"/></pattern><clipPath id="yc1"><circle cx="17" cy="16" r="11"/></clipPath></defs><circle cx="31" cy="16" r="11" fill="#C5D4F8" stroke="#9DB8F3"/><circle cx="17" cy="16" r="11" fill="#9DB8F3" stroke="#6F93EB"/><circle cx="31" cy="16" r="11" fill="url(#yh1)" stroke="#6F93EB" clip-path="url(#yc1)"/></svg>
                                 <div>Cumple con ambas condiciones</div>
                               </div>
                             </div>
                           </sc-if>
-                          <div style="position: relative; display: flex; align-items: center; gap: 16px;">
+                          <div data-dcrow="1" style="position: relative; display: flex; align-items: center; gap: 16px;">
                             <div onClick="{{ c.onField }}" style="flex: 1; min-width: 0; height: 46px; box-sizing: border-box; padding: 0 16px; border: 1px solid {{ c.fieldBorder }}; border-radius: 8px; background: #FFFFFF; display: flex; align-items: center; gap: 8px; cursor: pointer;" style-hover="border-color: #9DB8F3;">
                               <div style="flex: 1; min-width: 0; font-size: 16px; color: {{ c.fieldColor }}; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ c.fieldLabel }}</div>
                               <i class="ti ti-chevron-down" style="flex: none; font-size: 22px; color: #303036;"></i>
@@ -2181,7 +2219,7 @@ code, pre, .hugo-mono { font-family: "Roboto Mono", ui-monospace, "SF Mono", Con
                             <div onClick="{{ c.onRemove }}" title="Quitar condición" style="flex: none; width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center; font-size: 18px; color: #303036; cursor: pointer;" style-hover="background: #FEF2F2; color: #7B2121;"><i class="ti ti-x"></i></div>
 
                             <sc-if value="{{ c.menuOpen }}" hint-placeholder-val="{{ false }}">
-                              <div onClick="{{ stop }}" style="position: absolute; top: calc(100% + 4px); left: {{ c.menuLeft }}; right: {{ c.menuRight }}; width: 426px; max-width: 100%; z-index: 46; border-radius: 16px; background: #FFFFFF; box-shadow: -1px 8px 16px rgba(170,170,186,0.45); display: flex; flex-direction: column; overflow: hidden;">
+                              <div data-dcmenu="1" onClick="{{ stop }}" style="position: absolute; top: {{ c.menuTop }}; bottom: {{ c.menuBottom }}; left: {{ c.menuLeft }}; right: {{ c.menuRight }}; width: 426px; max-width: 100%; z-index: 46; border-radius: 16px; background: #FFFFFF; box-shadow: -1px 8px 16px rgba(170,170,186,0.45); display: flex; flex-direction: column; overflow: hidden;">
                                 <sc-if value="{{ mnL1 }}" hint-placeholder-val="{{ true }}">
                                   <div style="padding: 8px 0; display: flex; flex-direction: column;">
                                     <sc-for list="{{ mnCats }}" as="k" hint-placeholder-count="2">
@@ -2195,12 +2233,12 @@ code, pre, .hugo-mono { font-family: "Roboto Mono", ui-monospace, "SF Mono", Con
                                 <sc-if value="{{ mnL2 }}" hint-placeholder-val="{{ false }}">
                                   <div style="display: flex; align-items: center; gap: 8px; padding: 16px 16px 8px;">
                                     <div onClick="{{ mnBack }}" title="Volver" style="flex: none; width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center; font-size: 22px; color: #303036; cursor: pointer;" style-hover="background: #F5F6F8;"><i class="ti ti-arrow-left"></i></div>
-                                    <div style="flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; height: 46px; box-sizing: border-box; padding: 0 12px; border: 1px solid #DFE0E6; border-radius: 8px;">
-                                      <i class="ti ti-search" style="font-size: 22px; color: #636271;"></i>
-                                      <input value="{{ mnQ }}" onChange="{{ mnOnQ }}" placeholder="{{ mnSearchPh }}" style="flex: 1; min-width: 0; border: none; outline: none; font-size: 16px; color: #303036; background: transparent;" />
-                                    </div>
+                                    <div class="in in--medium" style="flex: 1; min-width: 0;"><div class="in__box">
+                                      <span class="in__icon"><i class="ti ti-search" style="font-size: 24px;"></i></span>
+                                      <input class="in__field" value="{{ mnQ }}" onChange="{{ mnOnQ }}" placeholder="{{ mnSearchPh }}" />
+                                    </div></div>
                                   </div>
-                                  <div style="max-height: 300px; overflow: auto; display: flex; flex-direction: column; padding-bottom: 8px;">
+                                  <div data-dclist="1" style="max-height: {{ mnListMax }}; overflow: auto; display: flex; flex-direction: column; padding-bottom: 8px;">
                                     <sc-for list="{{ mnFields }}" as="f" hint-placeholder-count="5">
                                       <div onClick="{{ f.onPick }}" style="display: flex; align-items: center; gap: 8px; padding: 12px 16px; cursor: pointer; background: {{ f.bg }};" style-hover="background: #F5F6F8;">
                                         <div style="flex: 1; min-width: 0; font-size: 16px; color: #303036;">{{ f.label }}</div>
@@ -2218,10 +2256,10 @@ code, pre, .hugo-mono { font-family: "Roboto Mono", ui-monospace, "SF Mono", Con
                                 <sc-if value="{{ mnL3 }}" hint-placeholder-val="{{ false }}">
                                   <div style="display: flex; align-items: center; gap: 8px; padding: 16px 16px 12px;">
                                     <div onClick="{{ mnBack }}" title="Volver" style="flex: none; width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center; font-size: 22px; color: #303036; cursor: pointer;" style-hover="background: #F5F6F8;"><i class="ti ti-arrow-left"></i></div>
-                                    <div style="flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; height: 40px; box-sizing: border-box; padding: 0 12px; border: 1px solid #DFE0E6; border-radius: 8px;">
-                                      <i class="ti ti-search" style="font-size: 20px; color: #636271;"></i>
-                                      <input value="{{ mnQ }}" onChange="{{ mnOnQ }}" placeholder="Escribe aquí..." style="flex: 1; min-width: 0; border: none; outline: none; font-size: 16px; color: #303036; background: transparent;" />
-                                    </div>
+                                    <div class="in in--small" style="flex: 1; min-width: 0;"><div class="in__box">
+                                      <span class="in__icon"><i class="ti ti-search" style="font-size: 24px;"></i></span>
+                                      <input class="in__field" value="{{ mnQ }}" onChange="{{ mnOnQ }}" placeholder="Escribe aquí..." />
+                                    </div></div>
                                   </div>
                                   <div style="padding: 0 16px 4px; font-size: 12px; font-weight: 600; color: #636271;">{{ mnFieldTitle }}</div>
                                   <sc-if value="{{ mnHasChips }}" hint-placeholder-val="{{ false }}">
@@ -2232,7 +2270,7 @@ code, pre, .hugo-mono { font-family: "Roboto Mono", ui-monospace, "SF Mono", Con
                                     </div>
                                   </sc-if>
                                   <div style="height: 1px; background: #E9E9F4; margin: 0 16px;"></div>
-                                  <div style="max-height: 280px; overflow: auto; display: flex; flex-direction: column; padding: 8px 0;">
+                                  <div data-dclist="1" style="max-height: {{ mnListMax }}; overflow: auto; display: flex; flex-direction: column; padding: 8px 0;">
                                     <sc-for list="{{ mnValues }}" as="v" hint-placeholder-count="5">
                                       <div onClick="{{ v.onToggle }}" style="display: flex; align-items: center; gap: 8px; padding: 10px 16px; cursor: pointer;" style-hover="background: #F5F6F8;">
                                         <div style="flex: none; width: 20px; height: 20px; box-sizing: border-box; border-radius: 4px; border: 1.5px solid {{ v.boxBorder }}; background: {{ v.boxBg }}; color: #FFFFFF; display: grid; place-items: center; font-size: 15px;"><i class="ti {{ v.boxIcon }}"></i></div>
@@ -2265,10 +2303,10 @@ code, pre, .hugo-mono { font-family: "Roboto Mono", ui-monospace, "SF Mono", Con
 
             <sc-if value="{{ isInc }}" hint-placeholder-val="{{ false }}">
               <div style="background: #FFFFFF; border: 1px solid #DFE0E6; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 16px;">
-                <div style="display: flex; align-items: center; gap: 8px; height: 46px; box-sizing: border-box; padding: 0 16px; border: 1px solid #DFE0E6; border-radius: 8px; background: #FFFFFF;">
-                  <i class="ti ti-search" style="font-size: 22px; color: #636271;"></i>
-                  <input value="{{ pkQ }}" onChange="{{ pkOnQ }}" placeholder="Busca por nombre de colaborador..." style="flex: 1; min-width: 0; border: none; outline: none; font-size: 16px; color: #303036; background: transparent;" />
-                </div>
+                <div class="in in--medium" style="flex: none;"><div class="in__box">
+                  <span class="in__icon"><i class="ti ti-search" style="font-size: 24px;"></i></span>
+                  <input class="in__field" value="{{ pkQ }}" onChange="{{ pkOnQ }}" placeholder="Busca por nombre de colaborador..." />
+                </div></div>
                 <sc-if value="{{ pkShowFilters }}" hint-placeholder-val="{{ true }}">
                   <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
                     <div style="flex: 1; min-width: 0; font-size: 14px; color: #303036;">Filtrar por:</div>
@@ -2295,10 +2333,10 @@ code, pre, .hugo-mono { font-family: "Roboto Mono", ui-monospace, "SF Mono", Con
                                 <sc-if value="{{ f.segL2 }}" hint-placeholder-val="{{ false }}">
                                   <div onClick="{{ f.onSegBack }}" title="Volver" style="flex: none; width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center; font-size: 22px; color: #303036; cursor: pointer;" style-hover="background: #F5F6F8;"><i class="ti ti-arrow-left"></i></div>
                                 </sc-if>
-                                <div style="flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; height: 40px; box-sizing: border-box; padding: 0 12px; border: 1px solid #DFE0E6; border-radius: 8px;">
-                                  <i class="ti ti-search" style="font-size: 20px; color: #636271;"></i>
-                                  <input value="{{ f.segQ }}" onChange="{{ f.onSegQ }}" placeholder="{{ f.segPh }}" style="flex: 1; min-width: 0; border: none; outline: none; font-size: 15px; color: #303036; background: transparent;" />
-                                </div>
+                                <div class="in in--small" style="flex: 1; min-width: 0;"><div class="in__box">
+                                  <span class="in__icon"><i class="ti ti-search" style="font-size: 24px;"></i></span>
+                                  <input class="in__field" value="{{ f.segQ }}" onChange="{{ f.onSegQ }}" placeholder="{{ f.segPh }}" />
+                                </div></div>
                               </div>
                               <div style="max-height: 300px; overflow: auto; display: flex; flex-direction: column;">
                                 <sc-for list="{{ f.segItems }}" as="o" hint-placeholder-count="5">
@@ -2381,10 +2419,10 @@ code, pre, .hugo-mono { font-family: "Roboto Mono", ui-monospace, "SF Mono", Con
           <div onClick="{{ onCloseExc }}" style="flex: none; width: 40px; height: 40px; border-radius: 8px; display: grid; place-items: center; font-size: 24px; cursor: pointer;" style-hover="background: #F5F6F8;"><i class="ti ti-x"></i></div>
         </div>
         <div style="flex: 1; min-height: 0; overflow: auto; padding: 24px; display: flex; flex-direction: column; gap: 16px;">
-                <div style="display: flex; align-items: center; gap: 8px; height: 46px; box-sizing: border-box; padding: 0 16px; border: 1px solid #DFE0E6; border-radius: 8px; background: #FFFFFF;">
-                  <i class="ti ti-search" style="font-size: 22px; color: #636271;"></i>
-                  <input value="{{ pkQ }}" onChange="{{ pkOnQ }}" placeholder="Busca por nombre de colaborador..." style="flex: 1; min-width: 0; border: none; outline: none; font-size: 16px; color: #303036; background: transparent;" />
-                </div>
+                <div class="in in--medium" style="flex: none;"><div class="in__box">
+                  <span class="in__icon"><i class="ti ti-search" style="font-size: 24px;"></i></span>
+                  <input class="in__field" value="{{ pkQ }}" onChange="{{ pkOnQ }}" placeholder="Busca por nombre de colaborador..." />
+                </div></div>
                 <sc-if value="{{ pkShowFilters }}" hint-placeholder-val="{{ true }}">
                   <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
                     <div style="flex: 1; min-width: 0; font-size: 14px; color: #303036;">Filtrar por:</div>
@@ -2411,10 +2449,10 @@ code, pre, .hugo-mono { font-family: "Roboto Mono", ui-monospace, "SF Mono", Con
                                 <sc-if value="{{ f.segL2 }}" hint-placeholder-val="{{ false }}">
                                   <div onClick="{{ f.onSegBack }}" title="Volver" style="flex: none; width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center; font-size: 22px; color: #303036; cursor: pointer;" style-hover="background: #F5F6F8;"><i class="ti ti-arrow-left"></i></div>
                                 </sc-if>
-                                <div style="flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; height: 40px; box-sizing: border-box; padding: 0 12px; border: 1px solid #DFE0E6; border-radius: 8px;">
-                                  <i class="ti ti-search" style="font-size: 20px; color: #636271;"></i>
-                                  <input value="{{ f.segQ }}" onChange="{{ f.onSegQ }}" placeholder="{{ f.segPh }}" style="flex: 1; min-width: 0; border: none; outline: none; font-size: 15px; color: #303036; background: transparent;" />
-                                </div>
+                                <div class="in in--small" style="flex: 1; min-width: 0;"><div class="in__box">
+                                  <span class="in__icon"><i class="ti ti-search" style="font-size: 24px;"></i></span>
+                                  <input class="in__field" value="{{ f.segQ }}" onChange="{{ f.onSegQ }}" placeholder="{{ f.segPh }}" />
+                                </div></div>
                               </div>
                               <div style="max-height: 300px; overflow: auto; display: flex; flex-direction: column;">
                                 <sc-for list="{{ f.segItems }}" as="o" hint-placeholder-count="5">
@@ -2496,10 +2534,10 @@ code, pre, .hugo-mono { font-family: "Roboto Mono", ui-monospace, "SF Mono", Con
           <div onClick="{{ onCloseDet }}" style="flex: none; width: 40px; height: 40px; border-radius: 8px; display: grid; place-items: center; font-size: 24px; cursor: pointer;" style-hover="background: #F5F6F8;"><i class="ti ti-x"></i></div>
         </div>
         <div style="flex: 1; min-height: 0; overflow: auto; padding: 24px; display: flex; flex-direction: column; gap: 16px;">
-                <div style="display: flex; align-items: center; gap: 8px; height: 46px; box-sizing: border-box; padding: 0 16px; border: 1px solid #DFE0E6; border-radius: 8px; background: #FFFFFF;">
-                  <i class="ti ti-search" style="font-size: 22px; color: #636271;"></i>
-                  <input value="{{ dkQ }}" onChange="{{ dkOnQ }}" placeholder="Busca por nombre de colaborador..." style="flex: 1; min-width: 0; border: none; outline: none; font-size: 16px; color: #303036; background: transparent;" />
-                </div>
+                <div class="in in--medium" style="flex: none;"><div class="in__box">
+                  <span class="in__icon"><i class="ti ti-search" style="font-size: 24px;"></i></span>
+                  <input class="in__field" value="{{ dkQ }}" onChange="{{ dkOnQ }}" placeholder="Busca por nombre de colaborador..." />
+                </div></div>
                 <sc-if value="{{ dkShowFilters }}" hint-placeholder-val="{{ true }}">
                   <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
                     <div style="flex: 1; min-width: 0; font-size: 14px; color: #303036;">Filtrar por:</div>
@@ -2526,10 +2564,10 @@ code, pre, .hugo-mono { font-family: "Roboto Mono", ui-monospace, "SF Mono", Con
                                 <sc-if value="{{ f.segL2 }}" hint-placeholder-val="{{ false }}">
                                   <div onClick="{{ f.onSegBack }}" title="Volver" style="flex: none; width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center; font-size: 22px; color: #303036; cursor: pointer;" style-hover="background: #F5F6F8;"><i class="ti ti-arrow-left"></i></div>
                                 </sc-if>
-                                <div style="flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; height: 40px; box-sizing: border-box; padding: 0 12px; border: 1px solid #DFE0E6; border-radius: 8px;">
-                                  <i class="ti ti-search" style="font-size: 20px; color: #636271;"></i>
-                                  <input value="{{ f.segQ }}" onChange="{{ f.onSegQ }}" placeholder="{{ f.segPh }}" style="flex: 1; min-width: 0; border: none; outline: none; font-size: 15px; color: #303036; background: transparent;" />
-                                </div>
+                                <div class="in in--small" style="flex: 1; min-width: 0;"><div class="in__box">
+                                  <span class="in__icon"><i class="ti ti-search" style="font-size: 24px;"></i></span>
+                                  <input class="in__field" value="{{ f.segQ }}" onChange="{{ f.onSegQ }}" placeholder="{{ f.segPh }}" />
+                                </div></div>
                               </div>
                               <div style="max-height: 300px; overflow: auto; display: flex; flex-direction: column;">
                                 <sc-for list="{{ f.segItems }}" as="o" hint-placeholder-count="5">
@@ -2659,7 +2697,7 @@ code, pre, .hugo-mono { font-family: "Roboto Mono", ui-monospace, "SF Mono", Con
           <div onClick="{{ onOpenExc }}" style="background: #FFFFFF; border-radius: 16px; box-shadow: -1px 4px 4px rgba(223,224,230,0.6); cursor: pointer; display: flex; flex-direction: column;">
             <div style="display: flex; align-items: center; gap: 8px; padding: 16px;">
               <div style="flex: 1; min-width: 0;">
-                <div style="font-size: 16px; font-weight: 600;">Excluir usuarios puntuales</div>
+                <div style="font-size: 16px; font-weight: 600;">{{ excTitle }}</div>
                 <div style="font-size: 14px; color: #636271;">Excluye colaboradores de la audiencia.</div>
               </div>
               <div style="flex: none; width: 32px; display: grid; place-items: center; font-size: 22px;"><i class="ti ti-chevron-right"></i></div>
@@ -2769,7 +2807,7 @@ code, pre, .hugo-mono { font-family: "Roboto Mono", ui-monospace, "SF Mono", Con
               <div class="tipwrap" style="align-self: center;">
                 <div style="width: 24px; height: 24px; box-sizing: border-box; border-radius: 6px; border: 1px solid #9DB8F3; background: #F1F4FD; color: #29317F; display: grid; place-items: center; font-size: 12px; font-weight: 600;">O</div>
                 <div class="tip">
-                  <svg width="44" height="24" viewBox="0 0 44 24"><circle cx="12" cy="12" r="11" fill="#C5D4F8"/><circle cx="28" cy="12" r="11" fill="#C5D4F8" fill-opacity="0.85"/></svg>
+                  <svg width="48" height="32" viewBox="0 0 48 32"><circle cx="35" cy="16" r="11" fill="#C5D4F8" stroke="#9DB8F3"/><circle cx="13" cy="16" r="11" fill="#9DB8F3" stroke="#6F93EB"/></svg>
                   <div>Cumple con al menos una de las condiciones</div>
                 </div>
               </div>
@@ -2786,7 +2824,7 @@ code, pre, .hugo-mono { font-family: "Roboto Mono", ui-monospace, "SF Mono", Con
                       <div class="tipwrap" style="align-self: center;">
                         <div style="width: 24px; height: 24px; box-sizing: border-box; border-radius: 6px; border: 1px solid #9DB8F3; background: #F1F4FD; color: #29317F; display: grid; place-items: center; font-size: 12px; font-weight: 600;">Y</div>
                         <div class="tip">
-                          <svg width="44" height="24" viewBox="0 0 44 24"><defs><clipPath id="myclip"><circle cx="12" cy="12" r="11"/></clipPath></defs><circle cx="12" cy="12" r="10.5" fill="none" stroke="#C5D4F8"/><circle cx="28" cy="12" r="10.5" fill="none" stroke="#C5D4F8"/><circle cx="28" cy="12" r="11" fill="#C5D4F8" clip-path="url(#myclip)"/></svg>
+                          <svg width="48" height="32" viewBox="0 0 48 32"><defs><pattern id="yh2" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#9DB8F3"/><rect width="1.4" height="3" fill="#6F93EB"/></pattern><clipPath id="yc2"><circle cx="17" cy="16" r="11"/></clipPath></defs><circle cx="31" cy="16" r="11" fill="#C5D4F8" stroke="#9DB8F3"/><circle cx="17" cy="16" r="11" fill="#9DB8F3" stroke="#6F93EB"/><circle cx="31" cy="16" r="11" fill="url(#yh2)" stroke="#6F93EB" clip-path="url(#yc2)"/></svg>
                           <div>Cumple con ambas condiciones</div>
                         </div>
                       </div>
@@ -2854,10 +2892,10 @@ code, pre, .hugo-mono { font-family: "Roboto Mono", ui-monospace, "SF Mono", Con
                                 <sc-if value="{{ mnL2 }}" hint-placeholder-val="{{ false }}">
                                   <div style="display: flex; align-items: center; gap: 8px; padding: 16px 16px 8px;">
                                     <div onClick="{{ mnBack }}" title="Volver" style="flex: none; width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center; font-size: 22px; color: #303036; cursor: pointer;" style-hover="background: #F5F6F8;"><i class="ti ti-arrow-left"></i></div>
-                                    <div style="flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; height: 46px; box-sizing: border-box; padding: 0 12px; border: 1px solid #DFE0E6; border-radius: 8px;">
-                                      <i class="ti ti-search" style="font-size: 22px; color: #636271;"></i>
-                                      <input value="{{ mnQ }}" onChange="{{ mnOnQ }}" placeholder="{{ mnSearchPh }}" style="flex: 1; min-width: 0; border: none; outline: none; font-size: 16px; color: #303036; background: transparent;" />
-                                    </div>
+                                    <div class="in in--medium" style="flex: 1; min-width: 0;"><div class="in__box">
+                                      <span class="in__icon"><i class="ti ti-search" style="font-size: 24px;"></i></span>
+                                      <input class="in__field" value="{{ mnQ }}" onChange="{{ mnOnQ }}" placeholder="{{ mnSearchPh }}" />
+                                    </div></div>
                                   </div>
                                   <div style="max-height: 300px; overflow: auto; display: flex; flex-direction: column; padding-bottom: 8px;">
                                     <sc-for list="{{ mnFields }}" as="f" hint-placeholder-count="5">
@@ -2877,10 +2915,10 @@ code, pre, .hugo-mono { font-family: "Roboto Mono", ui-monospace, "SF Mono", Con
                                 <sc-if value="{{ mnL3 }}" hint-placeholder-val="{{ false }}">
                                   <div style="display: flex; align-items: center; gap: 8px; padding: 16px 16px 12px;">
                                     <div onClick="{{ mnBack }}" title="Volver" style="flex: none; width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center; font-size: 22px; color: #303036; cursor: pointer;" style-hover="background: #F5F6F8;"><i class="ti ti-arrow-left"></i></div>
-                                    <div style="flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; height: 40px; box-sizing: border-box; padding: 0 12px; border: 1px solid #DFE0E6; border-radius: 8px;">
-                                      <i class="ti ti-search" style="font-size: 20px; color: #636271;"></i>
-                                      <input value="{{ mnQ }}" onChange="{{ mnOnQ }}" placeholder="Escribe aquí..." style="flex: 1; min-width: 0; border: none; outline: none; font-size: 16px; color: #303036; background: transparent;" />
-                                    </div>
+                                    <div class="in in--small" style="flex: 1; min-width: 0;"><div class="in__box">
+                                      <span class="in__icon"><i class="ti ti-search" style="font-size: 24px;"></i></span>
+                                      <input class="in__field" value="{{ mnQ }}" onChange="{{ mnOnQ }}" placeholder="Escribe aquí..." />
+                                    </div></div>
                                   </div>
                                   <div style="padding: 0 16px 4px; font-size: 12px; font-weight: 600; color: #636271;">{{ mnFieldTitle }}</div>
                                   <sc-if value="{{ mnHasChips }}" hint-placeholder-val="{{ false }}">
@@ -2935,10 +2973,10 @@ code, pre, .hugo-mono { font-family: "Roboto Mono", ui-monospace, "SF Mono", Con
       <div onClick="{{ onPanelClick }}" style="flex: 1; min-height: 0; overflow: auto; padding: 8px 12px 12px;">
         <div style="background: #FFFFFF; border: 1px solid #DFE0E6; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 16px;">
           <div style="display: flex; align-items: center; gap: 12px;">
-            <div style="flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; height: 40px; box-sizing: border-box; padding: 0 12px; border: 1px solid #DFE0E6; border-radius: 8px;">
-              <i class="ti ti-search" style="font-size: 20px; color: #636271;"></i>
-              <input value="{{ pkQ }}" onChange="{{ pkOnQ }}" placeholder="Buscar colaborador..." style="flex: 1; min-width: 0; border: none; outline: none; font-size: 16px; color: #303036; background: transparent;" />
-            </div>
+            <div class="in in--small" style="flex: 1; min-width: 0;"><div class="in__box">
+              <span class="in__icon"><i class="ti ti-search" style="font-size: 24px;"></i></span>
+              <input class="in__field" value="{{ pkQ }}" onChange="{{ pkOnQ }}" placeholder="Buscar colaborador..." />
+            </div></div>
             <div onClick="{{ mOpenFilters }}" style="flex: none; width: 40px; height: 40px; box-sizing: border-box; border: 1px solid #9DB8F3; border-radius: 8px; background: {{ mFilterBg }}; color: #29317F; display: grid; place-items: center; font-size: 20px; cursor: pointer;"><i class="ti ti-filter"></i></div>
           </div>
           <sc-if value="{{ pkShowSelectAll }}" hint-placeholder-val="{{ false }}">
@@ -3012,10 +3050,10 @@ code, pre, .hugo-mono { font-family: "Roboto Mono", ui-monospace, "SF Mono", Con
                           <sc-if value="{{ f.segL2 }}" hint-placeholder-val="{{ false }}">
                             <div onClick="{{ f.onSegBack }}" style="flex: none; width: 32px; height: 32px; display: grid; place-items: center; font-size: 22px; cursor: pointer;"><i class="ti ti-arrow-left"></i></div>
                           </sc-if>
-                          <div style="flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; height: 40px; box-sizing: border-box; padding: 0 12px; border: 1px solid #DFE0E6; border-radius: 8px;">
-                            <i class="ti ti-search" style="font-size: 20px; color: #636271;"></i>
-                            <input value="{{ f.segQ }}" onChange="{{ f.onSegQ }}" placeholder="{{ f.segPh }}" style="flex: 1; min-width: 0; border: none; outline: none; font-size: 15px; background: transparent;" />
-                          </div>
+                          <div class="in in--small" style="flex: 1; min-width: 0;"><div class="in__box">
+                            <span class="in__icon"><i class="ti ti-search" style="font-size: 24px;"></i></span>
+                            <input class="in__field" value="{{ f.segQ }}" onChange="{{ f.onSegQ }}" placeholder="{{ f.segPh }}" />
+                          </div></div>
                         </div>
                         <sc-for list="{{ f.segItems }}" as="o" hint-placeholder-count="5">
                           <div onClick="{{ o.onClick }}" style="display: flex; align-items: center; gap: 8px; padding: 10px 0; cursor: pointer;">
@@ -3048,10 +3086,10 @@ code, pre, .hugo-mono { font-family: "Roboto Mono", ui-monospace, "SF Mono", Con
     <sc-if value="{{ mDet }}" hint-placeholder-val="{{ false }}">
       <div style="flex: 1; min-height: 0; overflow: auto; padding: 8px 12px 12px;">
         <div style="background: #FFFFFF; border: 1px solid #DFE0E6; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 16px;">
-          <div style="display: flex; align-items: center; gap: 8px; height: 40px; box-sizing: border-box; padding: 0 12px; border: 1px solid #DFE0E6; border-radius: 8px;">
-            <i class="ti ti-search" style="font-size: 20px; color: #636271;"></i>
-            <input value="{{ dkQ }}" onChange="{{ dkOnQ }}" placeholder="Buscar colaborador..." style="flex: 1; min-width: 0; border: none; outline: none; font-size: 16px; color: #303036; background: transparent;" />
-          </div>
+          <div class="in in--small" style="flex: none;"><div class="in__box">
+            <span class="in__icon"><i class="ti ti-search" style="font-size: 24px;"></i></span>
+            <input class="in__field" value="{{ dkQ }}" onChange="{{ dkOnQ }}" placeholder="Buscar colaborador..." />
+          </div></div>
           <div style="display: flex; flex-wrap: wrap; gap: 8px;">
             <sc-for list="{{ dkStatusChips }}" as="ch" hint-placeholder-count="3">
               <div onClick="{{ ch.onPick }}" style="height: 24px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 4px; padding: 0 8px; border-radius: 6px; border: 1px solid #9DB8F3; background: {{ ch.bg }}; color: #29317F; font-size: 12px; font-weight: 600; cursor: pointer;">
@@ -3280,9 +3318,39 @@ class Component extends DCLogic {
   audReach(d) { return d ? this.groupsReach(d) + d.included.length : 0; }
   activeGroups(d) { return d.groups.filter(g => g.conds.some(c => c.values.length)).length; }
 
+  revealMenu() {
+    const place = () => {
+      const el = Array.from(document.querySelectorAll("[data-dcmenu]")).find(e => e.offsetParent);
+      if (!el || !this.state.menu) return;
+      const row = el.closest("[data-dcrow]") || el.parentElement;
+      let sc = row.parentElement;
+      while (sc && sc !== document.body) { const o = getComputedStyle(sc).overflowY; if (o === "auto" || o === "scroll") break; sc = sc.parentElement; }
+      const cr = sc && sc !== document.body ? sc.getBoundingClientRect() : { top: 0, bottom: window.innerHeight };
+      const tr = row.getBoundingClientRect();
+      const list = el.querySelector("[data-dclist]");
+      const fixedH = el.offsetHeight - (list ? list.offsetHeight : 0);
+      const below = cr.bottom - tr.bottom - 12, above = tr.top - cr.top - 12;
+      const want = fixedH + 280;
+      const up = want > below && above > below;
+      const room = up ? above : below;
+      const listMax = Math.max(96, Math.min(280, room - fixedH)) + "px";
+      const m = this.state.menu;
+      if (m.up !== up || m.listMax !== listMax) { this.setState({ menu: { ...m, up, listMax } }); return; }
+      // Si aun asi no entra (pantallas bajas), se desplaza el panel lo justo para que se vea completo.
+      if (sc && sc !== document.body) {
+        const r = el.getBoundingClientRect(), c = sc.getBoundingClientRect();
+        if (r.bottom > c.bottom - 8) sc.scrollTop += r.bottom - c.bottom + 12;
+        else if (r.top < c.top + 8) sc.scrollTop -= c.top - r.top + 12;
+      }
+    };
+    setTimeout(place, 30);
+    setTimeout(place, 120);
+    setTimeout(place, 260);
+  }
+
   showExcCard() {
     const st = this.state;
-    return !(st.mode === "audience" && !st.later);
+    return !st.later;
   }
 
   reachNow() {
@@ -3505,7 +3573,7 @@ class Component extends DCLogic {
       onClearAudience: e => { e.stopPropagation(); this.setState({ applied: null, mode: null }); },
       showExcCard: showExc,
       hasExc: exc.length > 0,
-      excTitle: exc.length ? "Excepciones" : "Excluir usuarios puntuales",
+      excTitle: "Excepciones",
       excDesc: exc.length
         ? exc.slice(0, 5).map(nameOf).join(", ") + (exc.length > 5 ? ", +" + fmt(exc.length - 5) : "")
         : "Define los usuarios que no formarán parte de la audiencia, a pesar de estar contemplados en las definiciones de arriba.",
@@ -3759,6 +3827,7 @@ class Component extends DCLogic {
           const all = {};
           Object.keys(st.pk).forEach(k => all[k] = { ...st.pk[k], open: null });
           this.setState({ pk: all, menu: kind === "op" ? { g: gi, c: ci, kind } : { g: gi, c: ci, kind, level: kind === "field" || !c.field ? 1 : 3, cat: f.cat, field: c.field, q: "", temp: c.values.slice() } });
+          if (kind !== "op") this.revealMenu();
         };
         return {
           showAnd: ci > 0,
@@ -3781,6 +3850,8 @@ class Component extends DCLogic {
           })),
           menuOpen: here && (mn.kind === "field" || mn.kind === "val"),
           menuLeft: here && mn.kind === "val" ? "auto" : "0",
+          menuTop: here && mn.up ? "auto" : "calc(100% + 4px)",
+          menuBottom: here && mn.up ? "calc(100% + 4px)" : "auto",
           menuRight: here && mn.kind === "val" ? "48px" : "auto",
           onRemove: () => this.setDraft(x => {
             const grp = x.groups[gi];
@@ -3804,7 +3875,8 @@ class Component extends DCLogic {
     }
     if (mn && (mn.kind === "field" || mn.kind === "val")) {
       vals.mMenuTitle = "Definir condición";
-      const setMn = patch => this.setState(s => ({ menu: { ...s.menu, ...patch } }));
+      vals.mnListMax = mn.listMax || "280px";
+      const setMn = patch => { this.setState(s => ({ menu: { ...s.menu, ...patch } })); if (patch.level || patch.temp) this.revealMenu(); };
       const q = plain((mn.q || "").trim());
       const cat = CATS.find(k => k.id === mn.cat) || CATS[0];
       vals.mnL1 = mn.level === 1;
