@@ -3408,12 +3408,12 @@ class Component extends DCLogic {
     const allN = Math.round(base.length * k);
     const inactN = Math.round(base.filter(p => p.inactive).length * k);
     const actN = allN - inactN;
-    const filtered = base.filter(p => pk.status === "all" || (pk.status === "inact" ? p.inactive : !p.inactive));
+    const filtered = base.filter(p => ctx !== "det" || pk.status === "all" || (pk.status === "inact" ? p.inactive : !p.inactive));
     const v = {};
     v.pkQ = pk.q;
     v.pkOnQ = e => setPk({ q: e.target.value });
     v.pkShowFilters = ctx !== "det";
-    v.pkShowStatus = ctx !== "exc";
+    v.pkShowStatus = ctx === "det";
     const pct = allN ? Math.round(inactN / allN * 100) : 0;
     v.pkStatusText = "Tu audiencia incluye un " + pct + "% de usuarios desactivados";
     v.pkStatusChips = [
@@ -3783,7 +3783,7 @@ class Component extends DCLogic {
       ...s,
       border: s.id === active.id ? "#496BE3" : "#DFE0E6",
       bg: s.id === active.id ? "#F1F4FD" : "#FFFFFF",
-      dynamic: s.id === "seg" && s.id === active.id,
+      dynamic: s.id === "seg",
       onSelect: () => this.setState({ activeSec: s.id, menu: null })
     }));
     vals.mHubCards = secMeta.map(s => ({
